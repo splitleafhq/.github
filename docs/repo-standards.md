@@ -47,7 +47,7 @@ Use only GitHub's default labels and labels added by Dependabot.
 - Put other docs in `docs/`, with a lowercase `d`, wherever tools support it.
 - Keep `LICENSE` (if the repo has one), `AGENTS.md` and `CLAUDE.md` at the root. Other files belong there only when tools require it.
 - Keep code-folder READMEs with their code.
-- The root `README.md` has one sentence on what it is, a "Get started" block (install and the check command), links into `docs/` with a line on each, and a license line last if the repo has a license. No copied tables or counts that go stale. Keep it short; past about 60 lines, look for what can move to `docs/`.
+- The root `README.md` has one sentence on what it is, a "Get started" block (install and the check command), links into `docs/` with a line on each, and a license line last if the repo has a license. No copied tables or counts that go stale. Keep it short; past about 60 lines, look for what can move to `docs/`. A repo whose own docs set a README shape for its kind of project, checked by its `scripts/check`, follows that shape instead.
 - Track work in GitHub Issues, not Markdown backlogs or idea files. A plan file for a build in progress says when it gets deleted.
 - Keep one home for release notes: GitHub release notes by default, or `docs/changelog.md` with `## X.Y.Z - YYYY-MM-DD` headings. Say which in `docs/` or `AGENTS.md`. Apps and sites don't need one.
 - A repo uses the shared contributing guide, security policy and templates unless it needs its own. A local copy says only what is different and why, and never contradicts squash merging.
@@ -117,6 +117,8 @@ Use only GitHub's default labels and labels added by Dependabot.
   The table covers code the repo ships and its tests.
 
   A repo that already gates on another tool, like mypy, keeps it until it moves over.
+
+  A language or platform not in the table uses its community's lint and test tools, pinned to a version and run by `scripts/check`. `AGENTS.md` or `docs/` names them.
 - JavaScript and TypeScript lint with oxlint and format with oxfmt, replacing ESLint and Prettier. Commit `.oxlintrc.json` with `options.denyWarnings: true` and `.oxfmtrc.json`. `format:check` runs in the `lint` job. Keep Prettier only for a file type oxfmt can't format yet, named in `AGENTS.md`.
 - TypeScript repos have a `typecheck` script: `tsc --noEmit` in strict mode, or `astro check` plus `tsc -p tsconfig.tests.json --noEmit` in Astro sites.
 - Unit tests use Vitest; `node:test` is fine in repos with no dependencies. End-to-end tests use Playwright. A repo with no tests yet has a smoke test: the build works and one file loads.
@@ -138,7 +140,7 @@ Use only GitHub's default labels and labels added by Dependabot.
 
 ## Dependabot
 
-- Every active repo with workflows or package files has `.github/dependabot.yml`: `github-actions` at `/`, plus one entry per package ecosystem at the folder of its manifest.
+- Every active repo with workflows or package files has `.github/dependabot.yml`: `github-actions` at `/`, plus one entry per package ecosystem at the folder of its manifest. A repo whose only actions come through another repo's reusable workflow, pinned to a commit SHA with no release tags to move to, needs no `github-actions` entry; the repo that holds the workflow has it.
 - Each entry runs weekly, uses commit prefix `chore` with the scope, and has one group named after the ecosystem for minor and patch updates. Major updates are not grouped.
 - Ignore an update only when it can't be taken yet, with a comment saying why and when to remove it.
 - Node repos ignore `@types/node` major updates; it moves with `.nvmrc`, by hand.
