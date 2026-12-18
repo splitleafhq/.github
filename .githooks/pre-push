@@ -27,8 +27,9 @@ fi
 # deleted module's caches, build output) are not in the push, and a check that walks the disk must not see them.
 top=$(pwd)
 tree=$(mktemp -d /tmp/pre-push.XXXXXX)
-# The worktree is this hook's own: delete its folder, then let git forget it.
-trap 'cd "$top"; rm -rf "$tree"; git worktree prune' EXIT
+# The worktree is this hook's own fresh copy, so --force only drops what the check wrote there; other worktrees
+# are left as they are.
+trap 'cd "$top"; git worktree remove --force "$tree" 2>/dev/null || rm -rf "$tree"' EXIT
 git worktree add -q --detach "$tree" "$head"
 cd "$tree"
 scripts/check

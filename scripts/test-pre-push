@@ -70,10 +70,12 @@ touch leftover
 case_ "an ignored file in the clone is not checked" 0 ran "" push origin main:refs/heads/ignored
 rm leftover
 worktrees() { "${git[@]}" worktree list | wc -l | tr -d ' '; }
+# A worktree whose folder is missing (an unmounted drive) is another checkout's, never the hook's to drop.
+"${git[@]}" worktree add -q "$tmp/away" -b away && rm -rf "$tmp/away"
 before=$(worktrees)
 case_ "a failing check leaves no worktree behind" nonzero ran "" env STUB_RC=1 "${git[@]}" push origin main:refs/heads/red2
 if [[ $(worktrees) == "$before" ]]; then
-    echo "ok   the check's worktree is removed"
+    echo "ok   the check's worktree is removed, and only it"
 else
     echo "FAIL the check's worktree is left: $(worktrees) worktrees, was $before"
     failures=$((failures + 1))
