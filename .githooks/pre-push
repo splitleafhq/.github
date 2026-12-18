@@ -28,7 +28,7 @@ fi
 top=$(pwd)
 tree=$(mktemp -d /tmp/pre-push.XXXXXX)
 # The worktree is this hook's own: delete its folder, then let git forget it.
-trap 'rm -rf "$tree"; git -C "$top" worktree prune' EXIT
+trap 'cd "$top"; rm -rf "$tree"; git worktree prune' EXIT
 git worktree add -q --detach "$tree" "$head"
 cd "$tree"
 scripts/check

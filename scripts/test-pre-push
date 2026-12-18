@@ -69,6 +69,14 @@ case_ "from a linked worktree" 0 ran "" "${git[@]}" -C "$tmp/linked" push origin
 touch leftover
 case_ "an ignored file in the clone is not checked" 0 ran "" push origin main:refs/heads/ignored
 rm leftover
-case_ "the check's worktree is gone after the push" 0 skipped "^1$" sh -c "${git[*]} worktree list | grep -vc linked"
+worktrees() { "${git[@]}" worktree list | wc -l | tr -d ' '; }
+before=$(worktrees)
+case_ "a failing check leaves no worktree behind" nonzero ran "" env STUB_RC=1 "${git[@]}" push origin main:refs/heads/red2
+if [[ $(worktrees) == "$before" ]]; then
+    echo "ok   the check's worktree is removed"
+else
+    echo "FAIL the check's worktree is left: $(worktrees) worktrees, was $before"
+    failures=$((failures + 1))
+fi
 
 [[ $failures == 0 ]] || { echo "FAIL $failures case(s)"; exit 1; }
