@@ -16,7 +16,7 @@ Shared files for this organization's repositories: the PR and issue templates, `
 
 ## Mirror
 
-[seriouslysean/.github](https://github.com/seriouslysean/.github) is an exact mirror of this repo, because GitHub gives a `.github` repo's default files only to repos with the same owner. Change files here only. After each merge, check out the merged `main` and push it to the mirror as a fast-forward (the pre-push hook refuses a push that isn't `HEAD`):
+[seriouslysean/.github](https://github.com/seriouslysean/.github) is an exact mirror of this repo, because GitHub gives a `.github` repo's default files only to repos with the same owner. Change files here only. After each merge, check out the merged `main` and push it to the mirror as a fast-forward (push `HEAD`, so what goes out is what you checked out):
 
 ```sh
 git fetch origin && git switch --detach origin/main
