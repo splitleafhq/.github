@@ -32,7 +32,7 @@ Name the local clone folder after the repo.
 
   These are a subset of the Conventional Commits types (commitlint's `config-conventional`). Use a scope to tell kinds of `chore` apart, like `chore(deps)` or `chore(ci)`.
 - Branch from `main` as `<issue>-<slug>`, or `<type>/<slug>` when there's no issue.
-- File an issue for work that waits, needs a decision or a plan, or was tried or proposed and turned down. Work you start now goes straight to a pull request, and the template's issue line says so, like `No issue: started right away`.
+- File an issue for work that waits, needs a decision or a plan, or was tried or proposed and turned down. Work you start now goes straight to a pull request, and the template's issue line says so, like `No issue: started right away`. An outside contributor opens one first for a new feature, because that needs the owner's decision ([CONTRIBUTING.md](../CONTRIBUTING.md)).
 - The pull request's "Why" is the lasting record: the need, and what was ruled out. The squash merge puts it in the history.
 - Use the issue and PR templates.
 - Repos on GitHub, public or private, track issues in GitHub Issues. Cairn trackers are only for repos that live on this machine with no GitHub remote. Revisit once Cairn can sync with GitHub.
