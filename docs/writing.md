@@ -1,12 +1,12 @@
 # Writing for people and agents
 
-For everything a person or an agent reads: docs, READMEs, instruction files, skills, comments, docstrings, issues, pull requests, commits.
+For everything a person or an agent reads: docs, READMEs, instruction files, skills, comments, docstrings, issues, pull requests, commits. How repositories are set up is in [repo-standards.md](repo-standards.md).
 
 ## How readers arrive
 
 An agent starts with its global instructions and those of the folder it was started in. A link is only text, which it may not open. Some start in their own folder, without the repository's files. So:
 
-- `AGENTS.md` at the root is the one instruction file. `CLAUDE.md` holds one line, `@AGENTS.md`, which only Claude Code expands, so `AGENTS.md` itself never imports. Other agent files only point to `AGENTS.md`.
+- `AGENTS.md` at the root is the one instruction file. `CLAUDE.md` holds one line, `@AGENTS.md`, which only Claude Code expands, so `AGENTS.md` itself never imports. What only Claude Code needs goes in `.claude/rules/`. Any other agent file only points to `AGENTS.md`.
 - A rule that must hold even if no other page is opened is a full sentence in `AGENTS.md`.
 - Everything else is reached through one table: **When you are about to… | Read**. The left side names the work in everyday words.
 - A page starts with what it is for and links to its start page.
@@ -21,14 +21,14 @@ It names the install command, the command that must pass before a pull request, 
 
 - Write a fact once. Elsewhere, link to it.
 - A change rewrites the lines it makes untrue, in the same pull request. It never adds a correction beside them.
-- A page says how things work now. History, who decided, quotes and rejected tries go in a decision record, and the page cites it.
+- A page says how things work now. History, who decided, quotes and rejected tries go in a decision record, and the page cites it. In a repository without decision records, the pull request's "Why" is that record.
 - A heading that a program or another page names keeps its words.
 
 ## Say how to find it
 
 - A value that changes (a version, a schedule) goes stale. Write the command that prints it and what to expect.
 - Describe the kind of thing, not the product or model in that role today: "the model server". Name the product where it is set up, and in commands.
-- Keep what no command prints: a reason, a limit and why it is that number, a measurement with its date and version, a known gap with who can reach it.
+- On a page, keep what no command prints: a reason, a limit and why it is that number, a measurement with its date and version, a known gap with who can reach it.
 
 ## Principles before rules
 
@@ -47,7 +47,7 @@ Never cut to save words: a rule's condition, exception or reason, who may do a s
 
 ## Comments
 
-A comment says what the code can't: why this and not the obvious thing, a measured number with its version, a trap. No history: no dates, item ids, quotes, names or review findings. A docstring says in a sentence or two what the function does or returns; the README holds the rules. One that a program prints or sends to a model is behavior: change it with its test. Leave tool directives, the first line and a script's usage header alone. Tests and third-party code are exempt.
+A comment says what the code can't: why this and not the obvious thing, a measured number with its version, a trap. No history: no dates, item ids, quotes, names or review findings. A docstring says in a sentence or two what the function does or returns; the README holds the rules. One that a program prints or sends to a model is behavior: change it with its test. Leave tool directives, the first line and a script's usage header alone. This section doesn't cover tests and third-party code.
 
 ## Example
 

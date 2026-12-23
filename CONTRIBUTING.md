@@ -8,7 +8,7 @@ Thanks for helping out! A bug fix or a small change can go straight to a pull re
 4. **Open a pull request.** Fill in the template and add `Closes #14`, or say there is none, like `No issue: started right away`. The "Why" is the lasting record: the need, and what you ruled out.
 5. **Title it `type(scope): summary`,** like `fix: keep the menu open` or `chore(deps): bump astro`. Types: `feat`, `fix`, `refactor`, `docs`, `chore`; the scope is optional. Pull requests are squash-merged, so the title and description become the commit.
 
-**Labels:** GitHub's built-in ones only, like `bug`, `enhancement` and `documentation`.
+**Labels:** only GitHub's built-in ones, like `bug`, `enhancement` and `documentation`, and those Dependabot adds.
 
 **Privacy:** keep secrets and private details out of code, issues and pull requests. Use paths relative to the repo.
 

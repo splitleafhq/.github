@@ -24,19 +24,20 @@ Why each option is there:
 What a green run doesn't tell you:
 
 - **That a tool exists on the runner.** act's image has more tools than the [ARC runner image](https://docs.github.com/en/actions/concepts/runners/actions-runner-controller), which is minimal by design. A step installs what it calls, or uses a setup action.
-- **That a test passes on Linux when it only ran on macOS.** CI is the gate for that.
+- **That the tests pass on Linux.** You run this only for a workflow change. A test that passes on macOS and fails only on Linux is first caught by CI.
 - **Anything about a job act can't run,** like a macOS job. Name it in the pull request, with how you checked it instead.
 
 Jobs with `container:` differ in two ways: neither the `runner-latest` image nor the container options above reach them, and act can't run JavaScript actions inside them ([nektos/act#732](https://github.com/nektos/act/issues/732)). A step there that only speeds CI up, like `actions/cache`, sets `if: ${{ !env.ACT }}`.
 
 ## Rename a workflow
 
-Required checks match job names, not workflow names. Update whatever listens for the old workflow name (`workflow_run` triggers, docs) in the same pull request.
+Required checks match job names, not workflow names. So only update what listens for the old workflow name (`workflow_run` triggers, docs), in the same pull request.
 
 ## Rename a job that a ruleset requires
 
 This takes two pull requests, because a required check that stops reporting blocks every pull request with "Waiting for status to be reported".
 
 1. Keep the old job and add the renamed one beside it. Anything that listens for it accepts both names. Merge.
-2. Wait until the new name has run on `main` (GitHub only offers checks that passed in the last seven days). Ask the owner to add it to the ruleset: only the owner applies rulesets ([Branch protection](repo-standards.md#branch-protection)). When a new pull request shows both passing, ask the owner to remove the old name.
-3. Delete the old job and every reference to its name. Merge, then compare the ruleset with `ci.yml`.
+2. Wait until the new name has run on `main` (GitHub only offers checks that passed in the last seven days). Then ask the owner to add it to the ruleset: only the owner applies rulesets ([Branch protection](repo-standards.md#branch-protection)). Go on when `gh api repos/<owner/repo>/rulesets/<id>` lists both names as required, and a new pull request shows both passing.
+3. Ask the owner to remove the old name from the ruleset. Go on when the same command no longer lists it. Until then, keep the old job: a pull request that deletes it could never merge.
+4. Delete the old job and every reference to its name. Merge, then compare the ruleset with `ci.yml`.

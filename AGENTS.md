@@ -2,14 +2,14 @@
 
 This repository holds what the others share: templates, community files, the standards and the ruleset files. [README.md](README.md) shows the layout. A change here reaches every repository, so keep pages plain and short.
 
-`scripts/check` must pass before a pull request. It needs ShellCheck.
+`scripts/check` must pass before a pull request. It needs ShellCheck (`brew install shellcheck`). The repository is continuous: the others read its `main`, and pin the shared workflow to a commit.
 
 | When you are about to… | Read |
 |---|---|
 | branch, commit or open a pull request | [CONTRIBUTING.md](CONTRIBUTING.md) |
 | change how repositories are named, set up, checked or released | [docs/repo-standards.md](docs/repo-standards.md) |
 | write or change any text | [docs/writing.md](docs/writing.md) |
-| write or change a test | [docs/testing.md](docs/testing.md) |
+| write, change or remove a test | [docs/testing.md](docs/testing.md) |
 | touch `.github/workflows/` | [docs/changing-workflows.md](docs/changing-workflows.md) |
 | update the mirror after a merge | [README.md](README.md#mirror) |
 

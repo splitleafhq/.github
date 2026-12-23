@@ -14,9 +14,9 @@ Other repositories name the headings of this page in words, so a heading keeps i
 
 ## Names
 
-Follow the naming rules of GitHub, or of the course, site or package you use. Otherwise:
+The local clone folder has the repository's name. Follow any naming rules that GitHub, or the course, site or package you use, requires. Otherwise:
 
-- Lowercase words with hyphens. The local clone folder has the repository's name.
+- Lowercase words with hyphens.
 - A website ends in `-site`: `splitleaf-site`.
 - A demo, example or lesson starts with `learn-`: `learn-vue-3-usefetch`.
 
@@ -37,12 +37,12 @@ Follow the naming rules of GitHub, or of the course, site or package you use. Ot
   | `docs` | docs only |
   | `chore` | everything else: dependencies, build, CI, tests only, settings, lint |
 
-  These five are part of the Conventional Commits types (commitlint's `config-conventional`). A scope tells kinds of `chore` apart: `chore(deps)`, `chore(ci)`.
+  These five are part of the Conventional Commits types (commitlint's `config-conventional`). Use a scope to tell kinds of `chore` apart, like `chore(deps)` or `chore(ci)`.
 - Branch from `main` as `<issue>-<slug>`, or `<type>/<slug>` when there is no issue.
-- An issue is for work that waits, needs a decision or a plan, or was tried or proposed and turned down. Work you start now goes straight to a pull request, whose issue line says so: `No issue: started right away`. An outside contributor opens an issue first for a new feature, because the owner decides on features.
+- File an issue for work that waits, needs a decision or a plan, or was tried or proposed and turned down. Work you start now goes straight to a pull request, whose issue line says so, like `No issue: started right away`. An outside contributor opens an issue first for a new feature, because the owner decides on features.
 - The pull request's "Why" is the lasting record: the need, and what was ruled out. The squash merge puts it in the history.
 - Use the issue and pull request templates. With `gh`, fill in the template and pass the file with `--body-file`.
-- Work is tracked in GitHub Issues. Cairn trackers are only for repositories that live on one machine with no GitHub remote. Revisit once Cairn can sync with GitHub.
+- A repository on GitHub, public or private, tracks its work in GitHub Issues. Cairn trackers are only for repositories that live on the owner's machine with no GitHub remote. Revisit once Cairn can sync with GitHub.
 
 ## Labels
 
@@ -50,10 +50,10 @@ Only GitHub's default labels, and those Dependabot adds.
 
 ## Docs
 
-- `README.md` at the root is the front door: one sentence on what the repository is, a "Get started" block (install, and the check command), links into `docs/` with a line on each, and the license line last if there is a license. No copied tables or counts: they go stale. Past about 60 lines, look for what can move to `docs/`.
+- `README.md` at the root is the front door, and short: one sentence on what the repository is, a "Get started" block (install, and the check command), links into `docs/` with a line on each, and the license line last if there is a license. No copied tables or counts that go stale. Past about 60 lines, look for what can move to `docs/`.
 - `LICENSE` (if the repository has one), `AGENTS.md` and `CLAUDE.md` sit beside it. Another file belongs at the root only when a tool requires it.
 - Other docs go in `docs/`, lowercase, wherever tools allow it. A README about one code folder stays with its code.
-- Open work is in GitHub Issues, not in a Markdown backlog or idea file. A plan file for a build in progress says when it gets deleted.
+- Track work in GitHub Issues, not in a Markdown backlog or idea file. A plan file for a build in progress says when it gets deleted.
 - Release notes have one home: GitHub releases by default, or `docs/changelog.md` with `## X.Y.Z - YYYY-MM-DD` headings. `docs/` or `AGENTS.md` says which. Apps and sites don't need any.
 - A repository uses the shared contributing guide, security policy and templates unless it needs its own. A local copy holds only what is different and why, and never contradicts squash merging.
 
@@ -66,21 +66,21 @@ Only GitHub's default labels, and those Dependabot adds.
 **One check command.** Every repository with code has an executable `scripts/check`, with no file extension. It is what "the checks pass" means.
 
 - It runs everything CI runs, and every test suite the repository has: each package's tests and, in an Xcode app, every test target `xcodebuild -list` shows. A pull request that adds a suite adds it here.
-- It prints one line per step, `ok` or `FAIL`, ending with the seconds the step took: `ok   test (42 s)`. A step that runs test files itself prints the seconds of each file. That is how a slow step gets noticed. It shows full output only for failures, and exits nonzero if any step failed. A check that doesn't print seconds yet adds them the next time it changes.
-- A missing tool or test dependency fails the check. It never warns and passes, and a test never skips itself because something isn't installed. Provide test dependencies (virtual environments, binaries, local fixtures), not live services. A suite that truly can't run on every push is a separate opt-in, named in `scripts/check`.
+- It prints one short line per step, `ok` or `FAIL`, ending with the seconds the step took: `ok   test (42 s)`. A step that runs test files itself prints the seconds of each file. That is how a slow or growing step gets noticed. It shows full output only for failures, and exits nonzero if any step failed. A check that doesn't print seconds yet adds them the next time it changes.
+- A missing tool, or anything else a test needs, fails the check. It never warns and passes, and a test never skips itself because something isn't installed. Provide test dependencies (virtual environments, binaries, local fixtures), not live services. A suite that truly can't run on every push is a separate opt-in, named in `scripts/check`, never skipped silently.
 - It has at most two routes: a push that changes only Markdown may skip slow steps, and every other push runs everything. Nothing verifies a claim that some files can't break some tests, so there are no other routes by path. An empty, unknown or failed diff runs everything. Markdown that a check reads (generated from, linted, or loaded at run time) doesn't count as docs.
   - One more skip is allowed, off CI only: a suite with its own toolchain, named in `scripts/check`, that the local change can't affect, as long as CI runs it for everything but docs.
-- A pull request that changes `scripts/check` proves that each changed step can fail: break it, see a nonzero exit that names the step, undo.
+- A pull request that changes `scripts/check` proves that each changed step can fail: make a change that breaks it, run `scripts/check`, expect a nonzero exit that names the step, and undo the change.
 - Xcode apps: `scripts/check` is the full local check, with the macOS build and tests. CI runs a named part of it on Linux, like `scripts/check --portable`. That is CI's subset, not a third route.
 
 **Before every push, the check passes on the commit you push.** Which of these three runs it:
 
-1. On the owner's machine, one hook serves every clone. When a pushed commit has a `scripts/check`, the hook refuses the push unless that commit is checked out and the tree is clean, then runs `scripts/check` there, with the packages installed in that clone. A commit without one is pushed unchecked. Git runs it beside the hooks a repository has of its own. Don't run the full check by hand just before it, and never skip it. That machine's own docs say how the hook is installed; a repository names nothing about it.
+1. On the owner's machine, one hook serves every clone. When a pushed commit has a `scripts/check`, the hook refuses the push unless that commit is checked out and the tree is clean, then runs `scripts/check` there, with the packages installed in that clone. A commit without one gets no check from the hook, so run the repository's own checks by hand first. Git (2.54 or later) runs this hook beside the hooks a repository has of its own. Don't run the full check by hand just before it, and never skip it. That machine's own docs say how the hook is installed and what it is called. A repository names nothing on that machine.
    - The check runs in the working tree, so files git ignores can change the result. `git clean -Xn` lists them. CI's clean checkout has the last word.
-2. An app that CI doesn't build, like an iOS app built only on a Mac, keeps its own `.githooks/pre-push`, because nothing else would build it for someone without that machine. Its bootstrap script sets `core.hooksPath`. On the owner's machine, turn the shared hook off for that clone, so the check runs once: `git config --local hook.<name>.enabled false`, with the name that `git hook list pre-push` shows.
-3. Anywhere else, run `scripts/check` by hand before pushing.
+2. An app that CI doesn't build, like an iOS app built only on a Mac, keeps its own `.githooks/pre-push` that runs `scripts/check`, because nothing else would build it for someone without that machine. Its bootstrap script sets `core.hooksPath`. On the owner's machine, first see that this hook is on: `git hook list pre-push` shows `hook from hookdir`. Then turn the shared hook off for that clone, so the check runs once: `git config --local hook.<name>.enabled false`, where `<name>` is the shared hook's.
+3. Without either hook, on another machine, in a container or in a clone where none is on, run `scripts/check` by hand before pushing.
 
-A repository whose CI runs `scripts/check`, or each of its steps, has no `.githooks/pre-push` of its own. One that still has a copy drops it in its next pull request, or each push runs the check twice. Other hooks of its own (`commit-msg`, `pre-commit`) stay in `.githooks/`, and each clone turns them on once with `git config core.hooksPath .githooks` or the bootstrap script.
+A repository whose CI runs `scripts/check`, or each of its steps, has no `.githooks/pre-push` of its own. One that still has a copy drops it in its next pull request, or each push runs the check twice. Commit hooks of its own (`commit-msg`, `pre-commit`) stay in `.githooks/`, and each clone turns them on once with `git config core.hooksPath .githooks` or the bootstrap script.
 
 **Scripts and tools.**
 
@@ -110,38 +110,41 @@ The rules for changing a workflow, and for running one locally first, are in [ch
 - It runs on pull requests and on pushes to `main`. Add `workflow_dispatch` when people or other workflows start it by hand, and never remove it without checking what starts it. A job-level `if:` allows every trigger the workflow has, except in the `automerge` and `deploy-merged` jobs ([Dependabot](#dependabot)).
 - `permissions: contents: read` is at the top. A job that needs more asks for it itself. Every `actions/checkout` sets `persist-credentials: false` unless the job pushes.
 - Every job sets `timeout-minutes` from how long it really takes, with room to spare. Jobs that call a reusable workflow are exempt.
-- Runs for one pull request share a concurrency group (`${{ github.workflow }}-${{ github.head_ref }}`) and cancel older ones. Any other run gets its own group (`${{ github.run_id }}`), so a run on `main` is never replaced.
+- Runs of one workflow for one pull request share a concurrency group (`${{ github.workflow }}-${{ github.head_ref }}`) and cancel older ones. Any other run gets its own group (`${{ github.run_id }}`), so a run on `main` is never replaced.
 - Linux jobs use `ubuntu-latest`. A private repository may write `${{ vars.RUNNER || 'ubuntu-latest' }}` for the self-hosted runner. macOS jobs pin a version, like `macos-15`.
 
-**The tools.** Use the tools each framework and language expects, the way it expects them, pinned to a version and run by `scripts/check`.
+**The tools.** Use each framework's own tools, the way it expects them, and these for each language:
 
 | Language | Lint and format | Types and analysis |
 |---|---|---|
-| JavaScript, TypeScript | oxlint, oxfmt | TypeScript only: `tsc --noEmit` in strict mode; Astro sites: `astro check` plus `tsc -p tsconfig.tests.json --noEmit` |
+| JavaScript, TypeScript | oxlint, oxfmt | TypeScript: its `typecheck` script, below |
 | Python | ruff | pyrefly |
 | Go | gofmt -s | go vet, staticcheck |
 | Bash | ShellCheck, shfmt | |
 | Swift | SwiftLint, SwiftFormat | |
 
-- The table covers code the repository ships, and its tests. Outside JavaScript and TypeScript, a repository that already gates on another tool, like mypy, keeps it until it moves over. A language with no row uses its ecosystem's standard lint and test tools, named in `AGENTS.md` or `docs/`.
-- TypeScript repositories have a `typecheck` script.
+- The table covers code the repository ships, and its tests. Outside JavaScript and TypeScript, the tools are pinned to a version, and a repository that already gates on another tool, like mypy, keeps it until it moves over.
+- A language with no row uses its ecosystem's standard lint and test tools, pinned to a version and run by `scripts/check`. `AGENTS.md` or `docs/` names them.
+- A TypeScript repository has a `typecheck` script: `tsc --noEmit` in strict mode. In an Astro site it is `astro check` plus `tsc -p tsconfig.tests.json --noEmit` instead.
 - oxlint and oxfmt replace ESLint and Prettier. Commit `.oxlintrc.json` with `options.denyWarnings: true`, and `.oxfmtrc.json`. `format:check` runs in the `lint` job. Prettier stays only for a file type oxfmt can't format yet, named in `AGENTS.md`.
 - Unit tests use Vitest; `node:test` is fine in a repository with no dependencies. End-to-end tests use Playwright. A repository with no tests yet has a smoke test: the build works and one file loads.
 - Python installs with uv and commits `uv.lock`.
 
 **Runtime versions.**
 
-- Every runtime version file (`.nvmrc`, `.node-version`, `.python-version`, `.go-version`, the Swift tools version) carries major.minor, like `24.22`. Patch releases float. Nothing updates these files (Dependabot has no ecosystem for them), so when a new minor is out, move it by hand in every repository on that line together.
+- Every runtime version file (`.nvmrc`, `.node-version`, `.python-version`, `.go-version`, the Swift tools version) carries major.minor, like `24.22`, never a bare major or an exact patch. Patch releases float. Nothing updates these files (Dependabot has no ecosystem for them), so when a new minor is out, move it by hand in every repository on that line together.
 - Node is 24 or newer. `engines.node`, if set, is a `>=` floor on that major. `actions/setup-node` reads `.nvmrc`, caches npm, and sets `check-latest: true`, so CI gets patch releases the runner image hasn't cached yet.
 
 ## Branch protection
 
-- Every public repository gets one ruleset on its default branch the day it is created or made public, from `rulesets/default-branch.json`: a pull request with 0 approvals, squash only, no force pushes, no deleting the branch. Repository admins can bypass it.
+- Every public repository gets one ruleset on its default branch the day it is created or made public, from `rulesets/default-branch.json`: a pull request is required, with 0 approvals, squash only, no force pushes, no deleting the branch. Repository admins can bypass it.
 - Its CI jobs are required status checks, not strict. Add them in the same sitting as the pull request that adds `ci.yml`, so a green check means the real jobs ran. A job left out needs a one-line reason.
 - `gh api repos/<owner/repo>/rulesets` lists a repository's rulesets with their ids. `gh api repos/<owner/repo>/rulesets/<id>` shows the rules and the required checks.
 - `python3 rulesets/apply.py <owner/repo> [--check NAME ...] [--drop NAME ...]` prints what it would send, and changes nothing. Only the owner adds `--apply`.
-  - When the live ruleset requires a check you didn't name, the script stops before it prints the ruleset, and lists those checks. Repeat each with `--check` to keep it, or with `--drop` to remove it. It only finds a live ruleset with the file's own name: for another name, like `main`, add `--id <id>`, or it makes a second one beside it.
-- Private repositories on the Free plan can't have rulesets or protection.
+  - When the live ruleset requires a check you didn't name, the script stops before it prints the ruleset, and lists those checks. Repeat each with `--check` to keep it, or with `--drop` to remove it.
+  - It looks for a live ruleset with the file's own name. When the live one has another name, like `main`, give `--id <id>`: that one is updated and renamed. Without the id, applying would make a second ruleset beside it.
+  - Applying replaces the whole live ruleset. Other kinds of rule that the file lacks go too: the script names them, but doesn't stop for them.
+- Private repositories on the Free plan can't have rulesets or protection. Public ones can.
 - Auto-merge waits only for required checks. In a repository with the ruleset but no required checks, a pull request merges as soon as it exists, so a workflow that merges must wait for CI itself.
 
 ## Dependabot
@@ -152,10 +155,10 @@ The rules for changing a workflow, and for running one locally first, are in [ch
   - When a formatter's pull request is red, format on Dependabot's branch and merge it once the checks are green.
   - When a linter's is red, read the findings. One that needs a code change gets an outside review like any other change.
 - Ignore an update only when it can't be taken yet, with a comment saying why and when to remove it. Node repositories ignore majors of `@types/node`: it moves with `.nvmrc`, by hand.
-- Patch and minor updates merge themselves once CI is green. That is an `automerge` job in `ci.yml` that calls this repository's shared workflow, [`dependabot-auto-merge.yml`](../.github/workflows/dependabot-auto-merge.yml), pinned to a commit SHA. The header of that file shows the whole job.
-  - The job's `needs:` lists every other job in the workflow, or it merges before they finish.
-  - It never merges a major, and it merges only the commit CI tested.
-  - A merge made with `GITHUB_TOKEN` starts no workflows. A repository that deploys on a push to `main` adds the `deploy-merged` job from the same header.
+- Dependabot's patch and minor updates merge themselves once CI is green. That is an `automerge` job in `ci.yml` that calls this repository's shared workflow, [`dependabot-auto-merge.yml`](../.github/workflows/dependabot-auto-merge.yml), pinned to a commit SHA. The header of that file shows the whole job.
+  - The job's `needs:` lists every other job in the workflow, or it merges before they finish. Only jobs that run after the merge, like `deploy-merged`, are left out.
+  - It never merges a major, and it merges only the commit CI tested, so a newer push can't merge untested.
+  - A merge made with `GITHUB_TOKEN` starts no workflows. A repository that deploys on a push to `main` adds the `deploy-merged` job from the same header, which runs the deploy workflow when the shared workflow's `merged` output is `'true'`.
 
 ## Exceptions
 
@@ -172,7 +175,7 @@ The rules for changing a workflow, and for running one locally first, are in [ch
 
 - Each repository is either versioned (released by tag) or continuous (deployed from `main`, no tags). `AGENTS.md` says which.
 - A release is an annotated `vX.Y.Z` tag on a commit already on `main`, plus a GitHub release with generated notes when that is the release-notes home. A repository's first release needs the owner's OK.
-- Releases only go forward. A bad one stays, and a new version replaces it. Versioned repositories with GitHub releases turn on immutable releases, so a published release's tag and files can't change.
+- Releases only go forward. A bad one stays, and a new version replaces it. Versioned repositories with GitHub releases turn on immutable releases in the repository's settings, so a published release's tag and assets can't change.
 - A version change arrives in a pull request. Agents never push a version bump or a tag to `main`: a workflow cuts the release from `main`, and retries a missing release even when the tag exists. A repository whose own docs give a release process with an owner approval step follows that instead.
 - OpenClaw plugin repositories: `openclaw.build`, `openclaw.compat` and the `openclaw` peer range all name the OpenClaw version the plugin was last tested on, and a test fails when they disagree. The `openclaw` devDependency is what CI typechecks and may be newer. When the plugin is tested on a newer OpenClaw, all of them move together.
 - The version is in one file. If a second copy can't be avoided, the check fails when they disagree.

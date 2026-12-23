@@ -2,6 +2,13 @@
 
 Shared files for this organization's repositories: the PR and issue templates, `CONTRIBUTING.md` and `SECURITY.md`, which repos without their own copy inherit. It also holds the org profile, the repo standards, the testing rules, the shared Dependabot workflow and the ruleset files.
 
+## Get started
+
+```sh
+brew install shellcheck
+scripts/check
+```
+
 ## What's here
 
 | Path | What it is |
@@ -33,3 +40,5 @@ A refused push means the mirror drifted; find out why before doing anything else
 - [Security](SECURITY.md)
 - [Repo standards](docs/repo-standards.md)
 - [Testing](docs/testing.md)
+- [Writing](docs/writing.md)
+- [Changing a workflow](docs/changing-workflows.md)
