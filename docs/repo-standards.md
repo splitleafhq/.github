@@ -41,7 +41,7 @@ The local clone folder has the repository's name. Follow any naming rules that G
 - Branch from `main` as `<issue>-<slug>`, or `<type>/<slug>` when there is no issue.
 - File an issue for work that waits, needs a decision or a plan, or was tried or proposed and turned down. Work you start now goes straight to a pull request, whose issue line says so, like `No issue: started right away`. An outside contributor opens an issue first for a new feature, because the owner decides on features.
 - The pull request's "Why" is the lasting record: the need, and what was ruled out. The squash merge puts it in the history.
-- Use the issue and pull request templates. With `gh`, fill in the template and pass the file with `--body-file`.
+- Use the issue and pull request templates. An agent that uses `gh` fills in the template and passes the file with `--body-file`.
 - A repository on GitHub, public or private, tracks its work in GitHub Issues. Cairn trackers are only for repositories that live on the owner's machine with no GitHub remote. Revisit once Cairn can sync with GitHub.
 
 ## Labels
@@ -75,7 +75,7 @@ Only GitHub's default labels, and those Dependabot adds.
 
 **Before every push, the check passes on the commit you push.** Which of these three runs it:
 
-1. On the owner's machine, one hook serves every clone. When a pushed commit has a `scripts/check`, the hook refuses the push unless that commit is checked out and the tree is clean, then runs `scripts/check` there, with the packages installed in that clone. A commit without one gets no check from the hook, so run the repository's own checks by hand first. Git (2.54 or later) runs this hook beside the hooks a repository has of its own. Don't run the full check by hand just before it, and never skip it. That machine's own docs say how the hook is installed and what it is called. A repository names nothing on that machine.
+1. On the owner's machine, one hook serves every clone. When a pushed commit has a `scripts/check`, the hook refuses the push unless that commit is checked out and the tree is clean, then runs `scripts/check` there, with the packages installed in that clone. A commit without one gets no check from the hook, so run the repository's own checks by hand first. It is a configured hook (`hook.<name>` in git's config, git 2.54 or later), which git runs beside the hooks a repository has of its own. It is never set with `core.hooksPath`, which would replace them. Don't run the full check by hand just before it, and never skip it. That machine's own docs say how the hook is installed and what it is called. A repository names nothing on that machine.
    - The check runs in the working tree, so files git ignores can change the result. `git clean -Xn` lists them. CI's clean checkout has the last word.
 2. An app that CI doesn't build, like an iOS app built only on a Mac, keeps its own `.githooks/pre-push` that runs `scripts/check`, because nothing else would build it for someone without that machine. Its bootstrap script sets `core.hooksPath`. On the owner's machine, first see that this hook is on: `git hook list pre-push` shows `hook from hookdir`. Then turn the shared hook off for that clone, so the check runs once: `git config --local hook.<name>.enabled false`, where `<name>` is the shared hook's.
 3. Without either hook, on another machine, in a container or in a clone where none is on, run `scripts/check` by hand before pushing.
@@ -123,7 +123,7 @@ The rules for changing a workflow, and for running one locally first, are in [ch
 | Bash | ShellCheck, shfmt | |
 | Swift | SwiftLint, SwiftFormat | |
 
-- The table covers code the repository ships, and its tests. Outside JavaScript and TypeScript, the tools are pinned to a version, and a repository that already gates on another tool, like mypy, keeps it until it moves over.
+- JavaScript and TypeScript follow the table everywhere in the repository. For the other languages it covers the code the repository ships and its tests, the tools are pinned to a version, and a repository that already gates on another tool, like mypy, keeps it until it moves over.
 - A language with no row uses its ecosystem's standard lint and test tools, pinned to a version and run by `scripts/check`. `AGENTS.md` or `docs/` names them.
 - A TypeScript repository has a `typecheck` script: `tsc --noEmit` in strict mode. In an Astro site it is `astro check` plus `tsc -p tsconfig.tests.json --noEmit` instead.
 - oxlint and oxfmt replace ESLint and Prettier. Commit `.oxlintrc.json` with `options.denyWarnings: true`, and `.oxfmtrc.json`. `format:check` runs in the `lint` job. Prettier stays only for a file type oxfmt can't format yet, named in `AGENTS.md`.
@@ -139,13 +139,13 @@ The rules for changing a workflow, and for running one locally first, are in [ch
 
 - Every public repository gets one ruleset on its default branch the day it is created or made public, from `rulesets/default-branch.json`: a pull request is required, with 0 approvals, squash only, no force pushes, no deleting the branch. Repository admins can bypass it.
 - Its CI jobs are required status checks, not strict. Add them in the same sitting as the pull request that adds `ci.yml`, so a green check means the real jobs ran. A job left out needs a one-line reason.
-- `gh api repos/<owner/repo>/rulesets` lists a repository's rulesets with their ids. `gh api repos/<owner/repo>/rulesets/<id>` shows the rules and the required checks.
+- `gh api --paginate 'repos/<owner/repo>/rulesets?includes_parents=false'` lists a repository's own rulesets with their ids. `gh api repos/<owner/repo>/rulesets/<id>` shows the rules and the required checks.
 - `python3 rulesets/apply.py <owner/repo> [--check NAME ...] [--drop NAME ...]` prints what it would send, and changes nothing. Only the owner adds `--apply`.
   - When the live ruleset requires a check you didn't name, the script stops before it prints the ruleset, and lists those checks. Repeat each with `--check` to keep it, or with `--drop` to remove it.
   - It looks for a live ruleset with the file's own name. When the live one has another name, like `main`, give `--id <id>`: that one is updated and renamed. Without the id, applying would make a second ruleset beside it.
   - Applying replaces the whole live ruleset. Other kinds of rule that the file lacks go too: the script names them, but doesn't stop for them.
 - Private repositories on the Free plan can't have rulesets or protection. Public ones can.
-- Auto-merge waits only for required checks. In a repository with the ruleset but no required checks, a pull request merges as soon as it exists, so a workflow that merges must wait for CI itself.
+- Auto-merge waits only for required checks. In a repository with the ruleset but no required checks, a merge that someone or something asks for doesn't wait for CI, so a workflow that merges must wait for it itself.
 
 ## Dependabot
 

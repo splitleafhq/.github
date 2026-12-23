@@ -24,7 +24,7 @@ Why each option is there:
 What a green run doesn't tell you:
 
 - **That a tool exists on the runner.** act's image has more tools than the [ARC runner image](https://docs.github.com/en/actions/concepts/runners/actions-runner-controller), which is minimal by design. A step installs what it calls, or uses a setup action.
-- **That the tests pass on Linux.** You run this only for a workflow change. A test that passes on macOS and fails only on Linux is first caught by CI.
+- **That other changes pass on Linux.** This run is required only for a workflow change, so a test that passes on macOS and fails only on Linux is usually first caught by CI.
 - **Anything about a job act can't run,** like a macOS job. Name it in the pull request, with how you checked it instead.
 
 Jobs with `container:` differ in two ways: neither the `runner-latest` image nor the container options above reach them, and act can't run JavaScript actions inside them ([nektos/act#732](https://github.com/nektos/act/issues/732)). A step there that only speeds CI up, like `actions/cache`, sets `if: ${{ !env.ACT }}`.
@@ -39,5 +39,5 @@ This takes two pull requests, because a required check that stops reporting bloc
 
 1. Keep the old job and add the renamed one beside it. Anything that listens for it accepts both names. Merge.
 2. Wait until the new name has run on `main` (GitHub only offers checks that passed in the last seven days). Then ask the owner to add it to the ruleset: only the owner applies rulesets ([Branch protection](repo-standards.md#branch-protection)). Go on when `gh api repos/<owner/repo>/rulesets/<id>` lists both names as required, and a new pull request shows both passing.
-3. Ask the owner to remove the old name from the ruleset. Go on when the same command no longer lists it. Until then, keep the old job: a pull request that deletes it could never merge.
+3. Ask the owner to remove the old name from the ruleset. Go on when the same command still lists the new name and no longer the old one. Until then, keep the old job: a pull request that deletes it could never merge.
 4. Delete the old job and every reference to its name. Merge, then compare the ruleset with `ci.yml`.

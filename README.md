@@ -28,11 +28,11 @@ scripts/check
 [seriouslysean/.github](https://github.com/seriouslysean/.github) is an exact mirror of this repo, because GitHub gives a `.github` repo's default files only to repos with the same owner. Change files here only. After each merge, check out the merged `main` and push it to the mirror as a fast-forward (push `HEAD`, so what goes out is what you checked out):
 
 ```sh
-git fetch origin && git switch --detach origin/main
-git push https://github.com/seriouslysean/.github.git HEAD:refs/heads/main
+git fetch origin && git switch --detach origin/main &&
+  git push https://github.com/seriouslysean/.github.git HEAD:refs/heads/main
 ```
 
-A refused push means the mirror drifted; find out why before doing anything else. A user account's profile comes from its own profile repo, so `profile/` does nothing in the mirror.
+A push refused as not a fast-forward means the mirror drifted; find out why before doing anything else. A push stopped by the pre-push hook is a failed check: read what it printed. A user account's profile comes from its own profile repo, so `profile/` does nothing in the mirror.
 
 ## Links
 
