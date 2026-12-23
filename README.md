@@ -11,6 +11,8 @@ Shared files for this organization's repositories: the PR and issue templates, `
 | `scripts/check`, `.github/workflows/ci.yml` | This repo's own check: shellcheck |
 | `docs/repo-standards.md` | How repos are named, set up and kept tidy |
 | `docs/testing.md` | The testing rules |
+| `docs/writing.md` | How to write docs, instruction files and comments |
+| `docs/changing-workflows.md` | Running a workflow locally, renaming a job |
 | `rulesets/` | Ruleset files and `apply.py`, which applies one to a repo |
 | `profile/` | The organization profile |
 
