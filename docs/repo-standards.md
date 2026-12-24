@@ -110,7 +110,7 @@ The rules for changing a workflow, and for running one locally first, are in [ch
 - It runs on pull requests and on pushes to `main`. Add `workflow_dispatch` when people or other workflows start it by hand, and never remove it without checking what starts it. A job-level `if:` allows every trigger the workflow has, except in the `automerge` and `deploy-merged` jobs ([Dependabot](#dependabot)).
 - `permissions: contents: read` is at the top. A job that needs more asks for it itself. Every `actions/checkout` sets `persist-credentials: false` unless the job pushes.
 - Every job sets `timeout-minutes` from how long it really takes, with room to spare. Jobs that call a reusable workflow are exempt.
-- Runs of one workflow on one pull request or branch share a concurrency group: `group: ${{ github.workflow }}-${{ github.ref }}` with `cancel-in-progress: ${{ github.event_name == 'pull_request' }}`. A new push to a pull request cancels the older run. On `main` the running one finishes and only the newest waiting one stays, because it tests everything the older ones would. When a release needs the result of a commit whose run was replaced, rerun it.
+- Runs of one workflow on one pull request or branch share a concurrency group: `group: ${{ github.workflow }}-${{ github.ref }}` with `cancel-in-progress: ${{ github.event_name == 'pull_request' }}`. A new push to a pull request cancels the older run. On `main` the running one finishes and only the newest waiting one stays, because its commit normally contains the older ones. A rerun of an older commit takes the waiting place too, so rerun only when nothing newer waits. When a release needs the result of a commit whose run was replaced, rerun it.
 - Linux jobs use `ubuntu-latest`. A private repository may write `${{ vars.RUNNER || 'ubuntu-latest' }}` for the self-hosted runner. macOS jobs pin a version, like `macos-15`.
 
 **The tools.** Use each framework's own tools, the way it expects them, and these for each language:
@@ -127,7 +127,7 @@ The rules for changing a workflow, and for running one locally first, are in [ch
 - A language with no row uses its ecosystem's standard lint and test tools, pinned to a version and run by `scripts/check`. `AGENTS.md` or `docs/` names them.
 - A TypeScript repository has a `typecheck` script: `tsc --noEmit` in strict mode. In an Astro site it is `astro check` plus `tsc -p tsconfig.tests.json --noEmit` instead.
 - oxlint and oxfmt replace ESLint and Prettier. Commit `.oxlintrc.json` with `options.denyWarnings: true`, and `.oxfmtrc.json`. `format:check` runs in the `lint` job. Prettier stays only for a file type oxfmt can't format yet, named in `AGENTS.md`.
-- Unit tests use Vitest; `node:test` is fine in a repository with no dependencies. End-to-end tests use Playwright. A repository with no tests yet has a smoke test: the build works and one file loads.
+- Unit tests use Vitest; `node:test` is fine in a repository with no dependencies. End-to-end tests use Playwright. A repository that has no tests needs none: `scripts/check` builds it, or loads it when there is no build.
 - Python installs with uv and commits `uv.lock`.
 
 **Runtime versions.**
@@ -169,7 +169,7 @@ The rules for changing a workflow, and for running one locally first, are in [ch
 - **Contract tests against another private repository:** they need that repository, so they run by hand on the owner's machine when the pinned version changes, not in `scripts/check` or CI. Revisit if it goes public.
 - **The repository that provides the shared pre-push hook** (runewright) keeps it as `.githooks/pre-push`. That file is the hook, not a copy.
 - **runewright's `.nvmrc`** holds an exact version, because `deps.json` pins the Node that builds a page there, and a test fails when the two differ.
-- **seriouslysean/.github:** an exact mirror of splitleafhq/.github, fast-forwarded after each merge there. It has no ruleset and takes no pull requests. Dependabot opens its own there, from the same file; leave them, it closes them once the mirror has the update.
+- **seriouslysean/.github:** an exact mirror of splitleafhq/.github, fast-forwarded after each merge there. It has no ruleset and takes no pull requests. Dependabot opens its own there, from the same file; leave them. Elsewhere it closed its own once the update was in.
 
 ## Releases and deploys
 

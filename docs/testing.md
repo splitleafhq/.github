@@ -9,8 +9,8 @@ How tests in these repos are written. **No low-value tests, for any reason.** A 
 
 ## How many
 
-3. Inputs that take the same path are one table-driven test, one row each (`t.Run` over a table, `pytest.mark.parametrize`, `test.each`, Swift Testing `arguments:`). A row needs its own partition, and boundaries get one pair per branch the change touches. A test that fails on the same change as an existing one is a duplicate: don't add it. When you touch a behavior, clean up its existing tests in the same change, not later.
-4. Never add a test only to raise a coverage number. Coverage says a line ran, not that its result was checked. If a coverage gate forces a test, say so in the pull request.
+3. A bug that shows for several inputs gets one table-driven test, one row each (`t.Run` over a table, `pytest.mark.parametrize`, `test.each`, Swift Testing `arguments:`). A row needs its own partition, and a bug at a boundary gets the pair on its two sides. A test that fails on the same change as an existing one is a duplicate: don't add it. When you touch a behavior, clean up its existing tests in the same change, not later.
+4. Never add a test only to raise a coverage number. Coverage says a line ran, not that its result was checked. If a coverage gate asks for such a test, change the gate, not the tests, and say so in the pull request.
 
 ## How a test checks
 
