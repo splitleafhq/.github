@@ -169,7 +169,7 @@ The rules for changing a workflow, and for running one locally first, are in [ch
 - **Contract tests against another private repository:** they need that repository, so they run by hand on the owner's machine when the pinned version changes, not in `scripts/check` or CI. Revisit if it goes public.
 - **The repository that provides the shared pre-push hook** (runewright) keeps it as `.githooks/pre-push`. That file is the hook, not a copy.
 - **runewright's `.nvmrc`** holds an exact version, because `deps.json` pins the Node that builds a page there, and a test fails when the two differ.
-- **seriouslysean/.github:** an exact mirror of splitleafhq/.github, fast-forwarded after each merge there. It has no ruleset and takes no pull requests.
+- **seriouslysean/.github:** an exact mirror of splitleafhq/.github, fast-forwarded after each merge there. It has no ruleset and takes no pull requests. Dependabot opens its own there, from the same file; leave them, it closes them once the mirror has the update.
 
 ## Releases and deploys
 

@@ -22,3 +22,12 @@ jobs:
           persist-credentials: false
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq shellcheck
       - run: scripts/check
+
+  # Only here: a merge in the mirror, seriouslysean/.github, would make it drift.
+  automerge:
+    needs: [test]
+    if: github.repository == 'splitleafhq/.github' && github.event.pull_request.user.login == 'dependabot[bot]'
+    permissions:
+      contents: write
+      pull-requests: write
+    uses: splitleafhq/.github/.github/workflows/dependabot-auto-merge.yml@c3bdf335a5bd449b446fbd86f4c98ad2e9922907 # main at #37
