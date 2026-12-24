@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping out! A bug fix or a small change can go straight to a pull request. Open an issue before you build a new feature, or when you aren't sure a change is wanted, so you don't build something we turn down.
+Thanks for helping out! A bug fix or a small change can go straight to a pull request. Open an issue before you build a new feature, or when you aren't sure a change is wanted. The maintainer decides there, so you don't build something we turn down.
 
 1. **Look for an issue.** Open one for a new feature, or for work you aren't starting now. Use the bug or feature template.
 2. **Branch from `main`.** Name it after the issue, like `14-menu-closes-early`, or `<type>/<slug>` with no issue, like `chore/bump-node`. Fork first if you can't push here.

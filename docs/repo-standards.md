@@ -39,7 +39,7 @@ The local clone folder has the repository's name. Follow any naming rules that G
 
   These five are part of the Conventional Commits types (commitlint's `config-conventional`). Use a scope to tell kinds of `chore` apart, like `chore(deps)` or `chore(ci)`.
 - Branch from `main` as `<issue>-<slug>`, or `<type>/<slug>` when there is no issue.
-- File an issue for work that waits, needs a decision or a plan, or was tried or proposed and turned down. Work you start now goes straight to a pull request, without an issue. An outside contributor opens an issue first for a new feature, because it may be turned down.
+- File an issue for work that waits, needs a decision or a plan, or was tried or proposed and turned down. Work you start now goes straight to a pull request, without an issue. An outside contributor opens an issue first for a new feature, because the maintainer decides on features.
 - The pull request's "Why" is the lasting record: the need, and what was ruled out. The squash merge puts it in the history.
 - Use the issue and pull request templates. An agent that uses `gh` fills in the template and passes the file with `--body-file`.
 - A repository on GitHub, public or private, tracks its work in GitHub Issues. Cairn trackers are only for repositories that live on the maintainer's machine with no GitHub remote. Revisit once Cairn can sync with GitHub.
@@ -183,7 +183,7 @@ The rules for changing a workflow, and for running one locally first, are in [ch
 - Each repository is either versioned (released by tag) or continuous (deployed from `main`, no tags). `AGENTS.md` says which.
 - A release is an annotated `vX.Y.Z` tag on a commit already on `main`, plus a GitHub release with generated notes when that is the release-notes home. A repository's first release needs the maintainer's approval.
 - Releases only go forward. A bad one stays, and a new version replaces it. Versioned repositories with GitHub releases turn on immutable releases in the repository's settings, so a published release's tag and assets can't change.
-- A version change arrives in a pull request. Agents never push a version bump or a tag to `main`: a workflow cuts the release from `main`, and retries a missing release even when the tag exists. A repository whose own docs give a release process with an approval step follows that instead.
+- A version change arrives in a pull request. Agents never push a version bump or a tag to `main`: a workflow cuts the release from `main`, and retries a missing release even when the tag exists. A repository whose own docs give a release process with a maintainer approval step follows that instead.
 - OpenClaw plugin repositories: `openclaw.build`, `openclaw.compat` and the `openclaw` peer range all name the OpenClaw version the plugin was last tested on, and a test fails when they disagree. The `openclaw` devDependency is what CI typechecks and may be newer. When the plugin is tested on a newer OpenClaw, all of them move together.
 - The version is in one file. If a second copy can't be avoided, the check fails when they disagree.
 - No workflow pushes to `main`. One that changes content opens a pull request, unless the maintainer grants that push a named ruleset bypass.
