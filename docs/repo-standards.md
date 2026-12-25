@@ -115,7 +115,7 @@ A repository whose CI runs `scripts/check`, or each of its steps, has no `.githo
   gh api -X PUT repos/<owner/repo>/private-vulnerability-reporting
   ```
 
-  Then the ruleset ([Branch protection](#branch-protection)), once `main` has its first commit.
+  The other two are GitHub's defaults for a new repository: a read-only workflow token and no security updates. A public one then gets its ruleset ([Branch protection](#branch-protection)), once `main` has its first commit.
 
 ## Checks
 
