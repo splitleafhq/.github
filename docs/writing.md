@@ -21,7 +21,7 @@ It names the install command, the command that must pass before a pull request, 
 
 - Write a fact once. Elsewhere, link to it. Repeat only what a reader of one page must see: the install and check commands, in both `README.md` and `AGENTS.md`, and the rules `AGENTS.md` holds as full sentences.
 - A change rewrites the lines it makes untrue, in the same pull request. It never adds a correction beside them.
-- Before a merge that changes code, search the docs for each path, flag, default, limit and step the change touched. For each statement about it, and each fact you add to a doc, find the line of code that shows it is true.
+- Before a merge that changes code, search the docs for each path, flag, default, limit and step the change touched. For each statement about it, and each fact about the code that you add, find the line of code that shows it is true.
 - A page says how things work now. History, who decided, quotes and rejected tries go in a decision record, and the page cites it. In a repository without decision records, the pull request's "Why" is that record.
 - A heading that a program or another page names keeps its words.
 
