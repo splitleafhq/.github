@@ -30,6 +30,14 @@ How tests in these repos are written. **No low-value tests, for any reason.** A 
 12. While you work, run only the tests that cover what you changed. Leave the full check to the push, which runs it once; don't start it by hand first. Where no hook runs it at the push, run it once by hand before.
 13. Run the quickest check that can prove you wrong first, and stop a run once its answer is certain. When you compare models or settings, write down before the run what will end it early. Stopping because a winner looks clear gives a biased result. How a check itself stops early is in [Commands](repo-standards.md#commands).
 
+## What no test can say
+
+Whether something looks and moves right is seen, not asserted. One screenshot, or a film at its real speed, hides what is only wrong for a few frames.
+
+14. Take apart what is drawn and moves, such as an animation, a transition or an answer to a touch. Do one action in the real app, from a fresh start, with the clock and the random numbers fixed where the app lets you. Put the frames side by side on one sheet: first the whole screen, then a close-up that follows what moves, enlarged. Take 16 to 24 frames for each movement, and every frame of one that is over in a quarter of a second. Something that moves by itself gets a sheet too.
+15. Look at each frame and ask: is every part joined to its neighbor, whole, and behind and in front of the right things? Is anything there twice, or in one frame only? After a fix, make the sheet again, with the way back.
+16. A test build of a game records its touches, so what a person did can be played again and taken apart, one sheet for each touch. The recording stays on the device until its owner hands it over, whoever plays is told, and a build for the store has no recorder.
+
 ## Removing a test
 
 A test that breaks these rules can go when another test still fails on the same regression; name that test in the pull request. Show that the named test fails, with a manual mutation check: break the behavior in the source, see the test fail, and restore the source. Reading the tests is not enough. A test that guards no bug you can name can go too: say in the pull request what you looked for. Loosening an assertion needs the same check. Text the repository's docs promise, or that a caller or an agent acts on, is a contract (rule 7): don't remove or loosen its test. A failing test is a bug report, never a removal candidate.
@@ -50,4 +58,6 @@ A test that breaks these rules can go when another test still fails on the same 
 | 11 | Test Sizes: 60 seconds for a small test, 300 for a medium one; Bazel Test encyclopedia: a small target's timeout is 60 seconds. These repos apply the two sizes per file: on the largest suite measured, every file fits, and the only files over 60 seconds (65 to 126) start a daemon or a command per test. Shared setup: one image test file went from 56 to 21 seconds of processor time when its pictures were drawn once (occasional-wotd, 2026-12-23) |
 | 12 | Decided 2026-12-23. That day about 270 full checks were started by hand, and each push then ran the same check again |
 | 13 | Decided 2026-12-23. Stopping rules: Evan Miller, [How Not To Run an A/B Test](https://www.evanmiller.org/how-not-to-run-an-ab-test.html) |
+| 14, 15 | Decided 2026-12-31. A player saw the tongue of a drawn dog leave its mouth, which single pictures and the film had both hidden. The first round through that game found five more faults, and a second app's first round found three. Playwright's [trace viewer](https://playwright.dev/docs/trace-viewer#screenshots) shows an action as a film strip with an enlarged frame, and Chrome's [performance panel](https://developer.chrome.com/docs/devtools/performance/reference#screenshots) can take a picture of every frame. The frame counts are from those two rounds |
+| 16 | Decided 2026-12-31, for every game |
 | Removing | Thoughtworks Technology Radar, [Mutation testing](https://www.thoughtworks.com/radar/techniques/mutation-testing), done by hand. Requiring it for every loosening, and for every removal that leans on another test, is these repos' choice: in 7 of 9 pull requests that trimmed tests under these rules, a reviewer's mutation found a removal or loosening that reading had passed |
