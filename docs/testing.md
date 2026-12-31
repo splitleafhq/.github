@@ -34,12 +34,14 @@ How tests in these repos are written. **No low-value tests, for any reason.** A 
 
 A screenshot, or a film at its real speed, can hide a fault that lasts only a few frames. Looking doesn't replace the test that a fix gets under rule 2.
 
-14. When a change affects how something moves, or how it looks while it moves, look at each affected movement frame by frame. Movement that starts by itself counts too. A change to static text or terminal output needs no sheet.
+14. When a change affects how something moves, or how it looks while it moves, look at the single frames of each affected movement. Movement that starts by itself counts too. A change to static text or terminal output needs no sheet.
     - Do one action in the real app, from a fresh start, with the clock and the random numbers fixed where the app lets you.
     - Put the frames side by side on one sheet: first the whole screen, then an enlarged close-up that follows what moves.
     - Take 16 to 24 frames, spread over the whole movement. Take every frame when it lasts a quarter of a second or less, or has fewer than 16.
+    - Spread frames can miss a fault that lasts one frame. So also take every frame around the moment when something appears, goes, is swapped, or passes in front of or behind something else.
+    - Of a movement that repeats, take one full round and the start of the next.
 15. Ask of each frame: is every part joined to its neighbor, whole, and behind and in front of the right things? Is anything there twice, or in one frame only? After a fix, repeat the action and look at the new sheet. If the movement also runs backward, look at that too.
-16. Every test build of a game records touches on the device, so that what a person did can be played again. Tell players before it records. The recording stays on the device until its owner shares it. Then every touch in it gets a sheet. Never put the recorder in a store build.
+16. Every test build of a game records touches on the device, so that what a person did can be played again. Tell players before it records. The recording stays on the device until its owner shares it. Replay it from the start, with the touches in order and the time between them, and make a sheet for every touch. Never put the recorder in a store build.
 
 ## Removing a test
 
