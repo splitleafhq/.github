@@ -30,13 +30,16 @@ How tests in these repos are written. **No low-value tests, for any reason.** A 
 12. While you work, run only the tests that cover what you changed. Leave the full check to the push, which runs it once; don't start it by hand first. Where no hook runs it at the push, run it once by hand before.
 13. Run the quickest check that can prove you wrong first, and stop a run once its answer is certain. When you compare models or settings, write down before the run what will end it early. Stopping because a winner looks clear gives a biased result. How a check itself stops early is in [Commands](repo-standards.md#commands).
 
-## What no test can say
+## Checking movement by eye
 
-Whether something looks and moves right is seen, not asserted. One screenshot, or a film at its real speed, hides what is only wrong for a few frames.
+A screenshot, or a film at its real speed, can hide a fault that lasts only a few frames. Looking doesn't replace the test that a fix gets under rule 2.
 
-14. Take apart what is drawn and moves, such as an animation, a transition or an answer to a touch. Do one action in the real app, from a fresh start, with the clock and the random numbers fixed where the app lets you. Put the frames side by side on one sheet: first the whole screen, then a close-up that follows what moves, enlarged. Take 16 to 24 frames for each movement, and every frame of one that is over in a quarter of a second. Something that moves by itself gets a sheet too.
-15. Look at each frame and ask: is every part joined to its neighbor, whole, and behind and in front of the right things? Is anything there twice, or in one frame only? After a fix, make the sheet again, with the way back.
-16. A test build of a game records its touches, so what a person did can be played again and taken apart, one sheet for each touch. The recording stays on the device until its owner hands it over, whoever plays is told, and a build for the store has no recorder.
+14. When a change affects how something moves, or how it looks while it moves, look at each affected movement frame by frame. Movement that starts by itself counts too. A change to static text or terminal output needs no sheet.
+    - Do one action in the real app, from a fresh start, with the clock and the random numbers fixed where the app lets you.
+    - Put the frames side by side on one sheet: first the whole screen, then an enlarged close-up that follows what moves.
+    - Take 16 to 24 frames for each movement, and every frame of one that is over in a quarter of a second.
+15. Ask of each frame: is every part joined to its neighbor, whole, and behind and in front of the right things? Is anything there twice, or in one frame only? After a fix, repeat the action and look at the new sheet. If the movement also runs backward, look at that too.
+16. Every test build of a game records touches on the device, so that what a person did can be played again. Tell players before it records. The recording stays on the device until its owner shares it. Then every touch in it gets a sheet. Never put the recorder in a store build.
 
 ## Removing a test
 
